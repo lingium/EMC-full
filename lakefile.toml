@@ -1,0 +1,20 @@
+name = "emc"
+defaultTargets = ["Solution"]
+moreLeanArgs = ["-j1", "-s131072"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Vendor"
+
+[[lean_lib]]
+name = "EMCProof"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

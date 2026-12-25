@@ -1,0 +1,43 @@
+version: v0.4
+project:
+  name: A proof of the Erdős matching conjecture
+  description: >-
+    For every nonnegative integer n and all positive integers k and t,
+    we determine the maximum number of edges in a k-uniform hypergraph
+    on n vertices with no t pairwise disjoint edges.
+  authors: [Zhi Ling]
+  responsible_maintainers: [Zhi Ling]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05]
+
+
+sources:
+  - title: A finite two-layer approach to the Erdős matching conjecture
+    authors: [Rasmus Hjulskov]
+    id: https://hexagonmath.org/2612.05983v1
+    relationship: adapts
+
+related_formalizations:
+  - id: https://github.com/rasmushjulskov/erdos-matching-conjecture/tree/v2.0.0
+    relationship: builds-on
+    note: Reuses combinatorial, spectral and moment lemmas.
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6.3 Astra]
+      tool_setup: "Zhi Ling directed OpenAI Codex in developing and checking the Lean proofs."
+
+review:
+  status: self-assessed
+
+
+

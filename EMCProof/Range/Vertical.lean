@@ -1,0 +1,59 @@
+module
+
+public import EMCProof.Range.YYPlain3
+public import EMCProof.Range.YYMarked7
+public import EMCProof.Range.YMixedPlain1
+public import EMCProof.Range.YMixedMarked3
+public import EMCProof.Jet.Family
+
+@[expose] public section
+
+open Erdos1020.Domains
+namespace EMCProof.Jet.Cover
+set_option maxRecDepth 64000
+set_option maxHeartbeats 140000000
+
+theorem fewYLow : Ruling .low ⟨2,7⟩ Band.all :=
+  (Ruling.splitX (a := 2) (b := 7) (c := 4) (Ruling.splitX (a := 2) (b := 4) (c := 2) (Ruling.splitY (a := 24) (b := 0) (c := 50) Low2_2_24_50 (Ruling.splitY (a := 51) (b := 0) (c := 119) (Ruling.splitY (a := 51) (b := 119) (c := 71) Low2_2_51_71 Low2_2_72_119) (Ruling.splitY (a := 120) (b := 0) (c := 240) Low2_2_120_240 (Ruling.splitY (a := 241) (b := 0) (c := 482) Low2_2_241_482 Low2_2_483_0)))) (Ruling.splitX (a := 3) (b := 4) (c := 3) (Ruling.splitY (a := 24) (b := 0) (c := 50) Low3_3_24_50 (Ruling.splitY (a := 51) (b := 0) (c := 119) Low3_3_51_119 Low3_3_120_0)) (Ruling.splitY (a := 24) (b := 0) (c := 59) Low4_4_24_59 Low4_4_60_0))) (Ruling.splitX (a := 5) (b := 7) (c := 5) (Ruling.splitY (a := 24) (b := 0) (c := 59) Low5_5_24_59 Low5_5_60_0) (Ruling.splitX (a := 6) (b := 7) (c := 6) (Ruling.splitY (a := 24) (b := 0) (c := 59) Low6_6_24_59 Low6_6_60_0) (Ruling.splitY (a := 24) (b := 0) (c := 59) Low7_7_24_59 Low7_7_60_0))))
+
+theorem fewYMiddle : Ruling .middle ⟨2,7⟩ Band.all :=
+  (Ruling.splitX (a := 2) (b := 7) (c := 4) (Ruling.splitX (a := 2) (b := 4) (c := 2) (Ruling.splitY (a := 24) (b := 0) (c := 59) Middle2_2_24_59 Middle2_2_60_0) (Ruling.splitX (a := 3) (b := 4) (c := 3) (Ruling.splitY (a := 24) (b := 0) (c := 59) (Ruling.splitY (a := 24) (b := 59) (c := 34) Middle3_3_24_34 Middle3_3_35_59) Middle3_3_60_0) (Ruling.splitY (a := 24) (b := 0) (c := 59) Middle4_4_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Middle4_4_60_120 Middle4_4_121_0)))) (Ruling.splitX (a := 5) (b := 7) (c := 5) (Ruling.splitY (a := 24) (b := 0) (c := 59) Middle5_5_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Middle5_5_60_120 Middle5_5_121_0)) (Ruling.splitX (a := 6) (b := 7) (c := 6) (Ruling.splitY (a := 24) (b := 0) (c := 59) Middle6_6_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Middle6_6_60_120 Middle6_6_121_0)) (Ruling.splitY (a := 24) (b := 0) (c := 59) Middle7_7_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Middle7_7_60_120 Middle7_7_121_0)))))
+
+theorem fewYFar : Ruling .far ⟨2,7⟩ Band.all :=
+  (Ruling.splitX (a := 2) (b := 7) (c := 4) (Ruling.splitX (a := 2) (b := 4) (c := 2) (Ruling.splitY (a := 24) (b := 0) (c := 64) Far2_2_24_64 Far2_2_65_0) (Ruling.splitX (a := 3) (b := 4) (c := 3) (Ruling.splitY (a := 24) (b := 0) (c := 64) Far3_3_24_64 Far3_3_65_0) (Ruling.splitY (a := 24) (b := 0) (c := 59) Far4_4_24_59 Far4_4_60_0))) (Ruling.splitX (a := 5) (b := 7) (c := 5) (Ruling.splitY (a := 24) (b := 0) (c := 59) Far5_5_24_59 Far5_5_60_0) (Ruling.splitX (a := 6) (b := 7) (c := 6) (Ruling.splitY (a := 24) (b := 0) (c := 59) Far6_6_24_59 Far6_6_60_0) (Ruling.splitY (a := 24) (b := 0) (c := 59) Far7_7_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Far7_7_60_120 Far7_7_121_0)))))
+
+theorem fewYSmall : Ruling .small ⟨2,7⟩ Band.all :=
+  (Ruling.splitX (a := 2) (b := 7) (c := 4) (Ruling.splitX (a := 2) (b := 4) (c := 2) (Ruling.splitY (a := 24) (b := 0) (c := 59) Small2_2_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Small2_2_60_120 Small2_2_121_0)) (Ruling.splitX (a := 3) (b := 4) (c := 3) (Ruling.splitY (a := 24) (b := 0) (c := 59) (Ruling.splitY (a := 24) (b := 59) (c := 34) Small3_3_24_34 Small3_3_35_59) (Ruling.splitY (a := 60) (b := 0) (c := 120) Small3_3_60_120 Small3_3_121_0)) (Ruling.splitY (a := 24) (b := 0) (c := 59) Small4_4_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Small4_4_60_120 Small4_4_121_0)))) (Ruling.splitX (a := 5) (b := 7) (c := 5) (Ruling.splitY (a := 24) (b := 0) (c := 59) Small5_5_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Small5_5_60_120 Small5_5_121_0)) (Ruling.splitX (a := 6) (b := 7) (c := 6) (Ruling.splitY (a := 24) (b := 0) (c := 59) Small6_6_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Small6_6_60_120 Small6_6_121_0)) (Ruling.splitY (a := 24) (b := 0) (c := 59) Small7_7_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Small7_7_60_120 Small7_7_121_0)))))
+
+theorem fewYLarge : Ruling .large ⟨2,7⟩ Band.all :=
+  (Ruling.splitX (a := 2) (b := 7) (c := 4) (Ruling.splitX (a := 2) (b := 4) (c := 2) (Ruling.splitY (a := 24) (b := 0) (c := 59) Large2_2_24_59 Large2_2_60_0) (Ruling.splitX (a := 3) (b := 4) (c := 3) (Ruling.splitY (a := 24) (b := 0) (c := 59) Large3_3_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Large3_3_60_120 Large3_3_121_0)) (Ruling.splitY (a := 24) (b := 0) (c := 59) Large4_4_24_59 Large4_4_60_0))) (Ruling.splitX (a := 5) (b := 7) (c := 5) (Ruling.splitY (a := 24) (b := 0) (c := 59) Large5_5_24_59 Large5_5_60_0) (Ruling.splitX (a := 6) (b := 7) (c := 6) (Ruling.splitY (a := 24) (b := 0) (c := 59) Large6_6_24_59 Large6_6_60_0) (Ruling.splitY (a := 24) (b := 0) (c := 59) Large7_7_24_59 Large7_7_60_0))))
+
+theorem fewY : Complete ⟨2,7⟩ Band.all :=
+  five (by decide) fewYLow fewYMiddle fewYFar fewYSmall fewYLarge
+
+theorem broadYLow : Ruling .low ⟨8,23⟩ Band.all :=
+  (Ruling.splitX (a := 8) (b := 23) (c := 8) (Ruling.splitY (a := 24) (b := 0) (c := 59) Low8_8_24_59 Low8_8_60_0) (Ruling.splitX (a := 9) (b := 23) (c := 13) (Ruling.splitY (a := 24) (b := 0) (c := 59) Low9_13_24_59 (Ruling.splitX (a := 9) (b := 13) (c := 10) (Ruling.splitX (a := 9) (b := 10) (c := 9) Low9_9_60_0 Low10_10_60_0) (Ruling.splitX (a := 11) (b := 13) (c := 11) Low11_11_60_0 (Ruling.splitX (a := 12) (b := 13) (c := 12) Low12_12_60_0 Low13_13_60_0)))) (Ruling.splitY (a := 24) (b := 0) (c := 75) (Ruling.splitY (a := 24) (b := 75) (c := 39) Low14_23_24_39 Low14_23_40_75) (Ruling.splitY (a := 76) (b := 0) (c := 177) Low14_23_76_177 Low14_23_178_0))))
+
+theorem broadYMiddle : Ruling .middle ⟨8,23⟩ Band.all :=
+  (Ruling.splitX (a := 8) (b := 23) (c := 12) (Ruling.splitX (a := 8) (b := 12) (c := 8) (Ruling.splitY (a := 24) (b := 0) (c := 59) Middle8_8_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Middle8_8_60_120 Middle8_8_121_0)) (Ruling.splitY (a := 24) (b := 0) (c := 59) Middle9_12_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Middle9_12_60_120 (Ruling.splitX (a := 9) (b := 12) (c := 10) (Ruling.splitX (a := 9) (b := 10) (c := 9) Middle9_9_121_0 Middle10_10_121_0) (Ruling.splitX (a := 11) (b := 12) (c := 11) Middle11_11_121_0 Middle12_12_121_0))))) (Ruling.splitX (a := 13) (b := 23) (c := 17) (Ruling.splitY (a := 24) (b := 0) (c := 59) Middle13_17_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Middle13_17_60_120 (Ruling.splitX (a := 13) (b := 17) (c := 14) (Ruling.splitX (a := 13) (b := 14) (c := 13) Middle13_13_121_0 Middle14_14_121_0) (Ruling.splitX (a := 15) (b := 17) (c := 15) Middle15_15_121_0 (Ruling.splitX (a := 16) (b := 17) (c := 16) Middle16_16_121_0 Middle17_17_121_0))))) (Ruling.splitY (a := 24) (b := 0) (c := 59) Middle18_23_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Middle18_23_60_120 (Ruling.splitX (a := 18) (b := 23) (c := 20) (Ruling.splitX (a := 18) (b := 20) (c := 18) Middle18_18_121_0 (Ruling.splitX (a := 19) (b := 20) (c := 19) Middle19_19_121_0 Middle20_20_121_0)) (Ruling.splitX (a := 21) (b := 23) (c := 21) Middle21_21_121_0 (Ruling.splitX (a := 22) (b := 23) (c := 22) Middle22_22_121_0 Middle23_23_121_0)))))))
+
+theorem broadYSmall : Ruling .small ⟨8,23⟩ Band.all :=
+  (Ruling.splitX (a := 8) (b := 23) (c := 12) (Ruling.splitX (a := 8) (b := 12) (c := 8) (Ruling.splitY (a := 24) (b := 0) (c := 59) Small8_8_24_59 (Ruling.splitY (a := 60) (b := 0) (c := 120) Small8_8_60_120 Small8_8_121_0)) (Ruling.splitY (a := 24) (b := 0) (c := 59) (Ruling.splitX (a := 9) (b := 12) (c := 10) (Ruling.splitX (a := 9) (b := 10) (c := 9) Small9_9_24_59 Small10_10_24_59) (Ruling.splitX (a := 11) (b := 12) (c := 11) Small11_11_24_59 Small12_12_24_59)) (Ruling.splitY (a := 60) (b := 0) (c := 120) Small9_12_60_120 (Ruling.splitX (a := 9) (b := 12) (c := 10) (Ruling.splitX (a := 9) (b := 10) (c := 9) Small9_9_121_0 Small10_10_121_0) (Ruling.splitX (a := 11) (b := 12) (c := 11) Small11_11_121_0 Small12_12_121_0))))) (Ruling.splitX (a := 13) (b := 23) (c := 17) (Ruling.splitY (a := 24) (b := 0) (c := 59) (Ruling.splitX (a := 13) (b := 17) (c := 14) (Ruling.splitX (a := 13) (b := 14) (c := 13) Small13_13_24_59 Small14_14_24_59) (Ruling.splitX (a := 15) (b := 17) (c := 15) Small15_15_24_59 (Ruling.splitX (a := 16) (b := 17) (c := 16) Small16_16_24_59 Small17_17_24_59))) (Ruling.splitY (a := 60) (b := 0) (c := 120) Small13_17_60_120 (Ruling.splitX (a := 13) (b := 17) (c := 14) (Ruling.splitX (a := 13) (b := 14) (c := 13) (Ruling.splitY (a := 121) (b := 0) (c := 242) Small13_13_121_242 Small13_13_243_0) Small14_14_121_0) (Ruling.splitX (a := 15) (b := 17) (c := 15) Small15_15_121_0 (Ruling.splitX (a := 16) (b := 17) (c := 16) Small16_16_121_0 Small17_17_121_0))))) (Ruling.splitY (a := 24) (b := 0) (c := 59) (Ruling.splitY (a := 24) (b := 59) (c := 34) Small18_23_24_34 Small18_23_35_59) (Ruling.splitY (a := 60) (b := 0) (c := 120) Small18_23_60_120 (Ruling.splitX (a := 18) (b := 23) (c := 20) (Ruling.splitX (a := 18) (b := 20) (c := 18) Small18_18_121_0 (Ruling.splitX (a := 19) (b := 20) (c := 19) (Ruling.splitY (a := 121) (b := 0) (c := 242) Small19_19_121_242 Small19_19_243_0) (Ruling.splitY (a := 121) (b := 0) (c := 242) Small20_20_121_242 Small20_20_243_0))) (Ruling.splitX (a := 21) (b := 23) (c := 21) (Ruling.splitY (a := 121) (b := 0) (c := 242) Small21_21_121_242 Small21_21_243_0) (Ruling.splitX (a := 22) (b := 23) (c := 22) (Ruling.splitY (a := 121) (b := 0) (c := 242) Small22_22_121_242 Small22_22_243_0) (Ruling.splitY (a := 121) (b := 0) (c := 242) Small23_23_121_242 Small23_23_243_0))))))))
+
+theorem broadYLarge : Ruling .large ⟨8,23⟩ Band.all :=
+  (Ruling.splitX (a := 8) (b := 23) (c := 12) (Ruling.splitX (a := 8) (b := 12) (c := 8) (Ruling.splitY (a := 24) (b := 0) (c := 59) Large8_8_24_59 Large8_8_60_0) (Ruling.splitY (a := 24) (b := 0) (c := 75) (Ruling.splitY (a := 24) (b := 75) (c := 39) Large9_12_24_39 Large9_12_40_75) (Ruling.splitY (a := 76) (b := 0) (c := 177) Large9_12_76_177 Large9_12_178_0))) (Ruling.splitX (a := 13) (b := 23) (c := 17) (Ruling.splitY (a := 24) (b := 0) (c := 59) (Ruling.splitX (a := 13) (b := 17) (c := 14) (Ruling.splitX (a := 13) (b := 14) (c := 13) Large13_13_24_59 Large14_14_24_59) (Ruling.splitX (a := 15) (b := 17) (c := 15) Large15_15_24_59 (Ruling.splitX (a := 16) (b := 17) (c := 16) Large16_16_24_59 Large17_17_24_59))) (Ruling.splitY (a := 60) (b := 0) (c := 120) Large13_17_60_120 (Ruling.splitX (a := 13) (b := 17) (c := 14) (Ruling.splitX (a := 13) (b := 14) (c := 13) Large13_13_121_0 Large14_14_121_0) (Ruling.splitX (a := 15) (b := 17) (c := 15) Large15_15_121_0 (Ruling.splitX (a := 16) (b := 17) (c := 16) Large16_16_121_0 Large17_17_121_0))))) (Ruling.splitY (a := 24) (b := 0) (c := 59) (Ruling.splitY (a := 24) (b := 59) (c := 34) Large18_23_24_34 Large18_23_35_59) (Ruling.splitY (a := 60) (b := 0) (c := 120) Large18_23_60_120 (Ruling.splitX (a := 18) (b := 23) (c := 20) (Ruling.splitX (a := 18) (b := 20) (c := 18) Large18_18_121_0 (Ruling.splitX (a := 19) (b := 20) (c := 19) Large19_19_121_0 Large20_20_121_0)) (Ruling.splitX (a := 21) (b := 23) (c := 21) Large21_21_121_0 (Ruling.splitX (a := 22) (b := 23) (c := 22) Large22_22_121_0 Large23_23_121_0)))))))
+
+theorem broadY : Complete ⟨8,23⟩ Band.all :=
+  four (by decide) (by decide) broadYLow broadYMiddle broadYSmall broadYLarge
+
+theorem allY : Vertical := by
+  intro s lo hi m k sm i
+  have e : m = s := Band.fixed (by omega) sm
+  subst m
+  by_cases b : s ≤ 7
+  · exact fewY s k ⟨lo,Or.inr b⟩ i
+  exact broadY s k ⟨by change 8 ≤ s; omega,Or.inr hi⟩ i
+
+theorem Y2 : Complete (.point 2) Band.all := allY 2 (by decide) (by decide)
+
+end EMCProof.Jet.Cover
